@@ -1,0 +1,23 @@
+schemaVersion: 4
+rationale: deterministic env probe (python)
+components:
+- name: app
+  path: .
+  toolchain:
+    image: agentsphere/sandbox-polyglot
+    kind: python
+  verify:
+  - ruff check .
+  - pytest
+  verifySlots:
+    lint:
+      command: ruff check .
+      source: platform_default
+    test:
+      command: pytest
+      source: platform_default
+  artifacts_ignore: []
+definition_of_done:
+- ruff check . und pytest laufen ohne Fehler
+network:
+  needs: []
